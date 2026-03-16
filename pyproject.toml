@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68.0", "wheel"]
+requires = ["setuptools>=68.0,<75", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,7 @@ name = "context-compressor"
 version = "0.2.0"
 description = "Context-compression and tool-selection engine for LLM applications — save tokens, save money."
 readme = "README.md"
-license = "MIT"
+license = {text = "MIT"}
 requires-python = ">=3.10"
 authors = [
     {name = "Context Compressor Contributors"},
@@ -37,11 +37,9 @@ dev = [
 Homepage = "https://github.com/itsbalavarathu/context-compressor"
 Issues = "https://github.com/itsbalavarathu/context-compressor/issues"
 
-[tool.setuptools]
-license-files = []
-
 [tool.setuptools.packages.find]
 include = ["context_compressor*"]
+
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -439,15 +439,20 @@ class ContextCompressorPlugin:
         return raw_context, stage1_context, query, estimated_tokens, stage1_tokens
 
     def _build_optimized_messages(
-        self, final_context: str, query: str,
+        self, final_context: str, query: str, system_msg: Optional[str] = None,
     ) -> list[dict[str, str]]:
-        return [
+        optimized = []
+        if system_msg:
+            optimized.append({"role": "system", "content": system_msg})
+
+        optimized.append(
             {
                 "role": "system",
                 "content": f"Conversation context (compressed):\n{final_context}",
-            },
-            {"role": "user", "content": query},
-        ]
+            }
+        )
+        optimized.append({"role": "user", "content": query})
+        return optimized
 
     def _record_metrics(
         self,
@@ -577,7 +582,14 @@ class ContextCompressorPlugin:
                 self._print("Stage 1 sufficient. Skipping SLM compressor.")
                 final_context = stage1_context
 
-            optimized_messages = self._build_optimized_messages(final_context, query)
+            # Extract original system message to preserve instructions
+            system_msg = None
+            if messages and messages[0].get("role") == "system":
+                system_msg = messages[0].get("content")
+
+            optimized_messages = self._build_optimized_messages(
+                final_context, query, system_msg=system_msg,
+            )
             final_msg_tokens = self._estimate_tokens(optimized_messages, model)
 
             if s1_tok + tools_tokens > self.threshold:
