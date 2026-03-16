@@ -7,7 +7,7 @@ name = "context-compressor"
 version = "0.2.0"
 description = "Context-compression and tool-selection engine for LLM applications — save tokens, save money."
 readme = "README.md"
-license = {file = "LICENSE"}
+license = "MIT"
 requires-python = ">=3.10"
 authors = [
     {name = "Context Compressor Contributors"},
@@ -36,6 +36,9 @@ dev = [
 [project.urls]
 Homepage = "https://github.com/itsbalavarathu/context-compressor"
 Issues = "https://github.com/itsbalavarathu/context-compressor/issues"
+
+[tool.setuptools]
+license-files = []
 
 [tool.setuptools.packages.find]
 include = ["context_compressor*"]
