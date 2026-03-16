@@ -7,7 +7,7 @@ name = "context-compressor"
 version = "0.2.0"
 description = "Context-compression and tool-selection engine for LLM applications — save tokens, save money."
 readme = "README.md"
-license = {text = "MIT"}
+license = {file = "LICENSE"}
 requires-python = ">=3.10"
 authors = [
     {name = "Context Compressor Contributors"},
